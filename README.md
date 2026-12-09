@@ -8,6 +8,10 @@ Open `index.html` in a browser to browse the projects. Open `evidence.html` for 
 
 The portfolio styles and font exercises request Google Fonts when online; the pages use local, original SVG artwork and remain usable if those fonts are unavailable.
 
+## Course references
+
+The Karel Check Board source is kept separately as a learning reference, not as completed portfolio coursework. See the [Karel Check Board reference](./Reference%20Solutions/Karel%20Check%20Board/).
+
 ## Use with GitHub Copilot
 
 The `.github/copilot-instructions.md` file gives Copilot project-specific context and conventions. VS Code will recommend the GitHub Copilot and Copilot Chat extensions from `.vscode/extensions.json`. Open this folder, sign in to GitHub, and use Copilot Chat or inline suggestions as available in your account.
