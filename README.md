@@ -10,7 +10,10 @@ The portfolio styles and font exercises request Google Fonts when online; the pa
 
 ## Course references
 
-The Karel Check Board source is kept separately as a learning reference, not as completed portfolio coursework. See the [Karel Check Board reference](./Reference%20Solutions/Karel%20Check%20Board/).
+These course solutions are kept separately as learning references, not as completed portfolio coursework:
+
+- [Karel Check Board](./Reference%20Solutions/Karel%20Check%20Board/)
+- [Life in Weeks](./Reference%20Solutions/Life%20in%20Weeks/)
 
 ## Use with GitHub Copilot
 
