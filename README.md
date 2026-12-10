@@ -14,6 +14,7 @@ These course solutions are kept separately as learning references, not as comple
 
 - [Karel Check Board](./Reference%20Solutions/Karel%20Check%20Board/)
 - [Life in Weeks](./Reference%20Solutions/Life%20in%20Weeks/)
+- [BMI Calculator](./Reference%20Solutions/BMI%20Calculator/)
 
 ## Use with GitHub Copilot
 
