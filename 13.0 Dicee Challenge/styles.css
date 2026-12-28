@@ -1,0 +1,264 @@
+:root {
+  color-scheme: dark;
+  font-family: "DM Sans", sans-serif;
+  color: #f7f6ff;
+  background: #171a2f;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(116, 87, 255, 0.22), transparent 42rem),
+    #171a2f;
+}
+
+.container {
+  width: min(100% - 40px, 900px);
+  margin: 0 auto;
+  padding: clamp(44px, 9vh, 90px) 0 36px;
+  text-align: center;
+  flex: 1;
+}
+
+.intro {
+  margin-bottom: 38px;
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  color: #a9a4c5;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  color: #fff;
+  font-family: "Lobster", cursive;
+  font-size: clamp(4.5rem, 11vw, 7rem);
+  font-weight: 400;
+  line-height: 1;
+  text-shadow: 0 8px 35px rgba(0, 0, 0, 0.24);
+}
+
+h1 span {
+  color: #a998ff;
+}
+
+.instructions {
+  margin: 18px 0 0;
+  color: #b6b5c9;
+  font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+}
+
+.game {
+  padding: clamp(24px, 5vw, 44px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 28px;
+  background: rgba(31, 35, 61, 0.8);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.25);
+}
+
+.players {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 5vw, 52px);
+}
+
+.player-card {
+  flex: 1 1 0;
+  max-width: 250px;
+  min-width: 0;
+  padding: 18px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.player-label {
+  margin: 0 0 16px;
+  color: #d3d0e7;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.die {
+  display: block;
+  width: min(100%, 150px);
+  margin: auto;
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+  transition: transform 160ms ease;
+}
+
+.die.rolling {
+  animation: tumble 500ms ease-in-out;
+}
+
+.versus {
+  flex: 0 0 auto;
+  color: #777591;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.result {
+  min-height: 1.8em;
+  margin: 30px 0 20px;
+  color: #c3b9ff;
+  font-size: clamp(1.25rem, 4vw, 1.8rem);
+  font-weight: 800;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+button {
+  min-height: 48px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 150ms ease, background 150ms ease, opacity 150ms ease;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+.roll-button {
+  padding: 0 25px;
+  color: #17152a;
+  background: #a998ff;
+  box-shadow: 0 8px 25px rgba(169, 152, 255, 0.2);
+}
+
+.roll-button:hover:not(:disabled) {
+  background: #b9acff;
+}
+
+.roll-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.roll-button span {
+  margin-left: 5px;
+}
+
+.reset-button {
+  padding: 0 20px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #d7d4e8;
+  background: transparent;
+}
+
+.reset-button:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.roll-count {
+  margin: 22px 0 0;
+  color: #9694ae;
+  font-size: 0.85rem;
+}
+
+.roll-count span {
+  color: #fff;
+  font-weight: 700;
+}
+
+footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 20px 26px;
+  color: #88869f;
+  font-size: 0.85rem;
+}
+
+.footer-dice {
+  font-size: 1rem;
+}
+
+@keyframes tumble {
+  0%, 100% { transform: rotate(0) scale(1); }
+  25% { transform: rotate(-12deg) scale(0.92); }
+  65% { transform: rotate(12deg) scale(1.08); }
+}
+
+@media (max-width: 520px) {
+  .container {
+    width: min(100% - 24px, 900px);
+    padding-top: 50px;
+  }
+
+  .intro {
+    margin-bottom: 28px;
+  }
+
+  .game {
+    padding: 18px 12px 24px;
+    border-radius: 22px;
+  }
+
+  .players {
+    gap: 10px;
+  }
+
+  .player-card {
+    padding: 14px 8px;
+    border-radius: 16px;
+  }
+
+  .player-label {
+    font-size: 0.78rem;
+  }
+
+  .die {
+    border-radius: 12px;
+  }
+
+  .versus {
+    font-size: 0.65rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
