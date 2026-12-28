@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#171a2f" />
+    <title>Dicee — Roll to Win</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Lobster&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main class="container">
+      <header class="intro">
+        <p class="eyebrow">A game of chance</p>
+        <h1>Dicee <span>duel</span></h1>
+        <p class="instructions">Two players. One roll. Who will come out on top?</p>
+      </header>
+
+      <section class="game" aria-label="Dice game">
+        <div class="players">
+          <article class="player-card">
+            <p class="player-label">Player 1</p>
+            <img class="die img1" src="images/dice6.png" alt="Player 1 rolled 6" />
+          </article>
+          <div class="versus" aria-hidden="true">VS</div>
+          <article class="player-card">
+            <p class="player-label">Player 2</p>
+            <img class="die img2" src="images/dice6.png" alt="Player 2 rolled 6" />
+          </article>
+        </div>
+
+        <p class="result" aria-live="polite" aria-atomic="true">Ready when you are!</p>
+        <div class="controls">
+          <button class="roll-button" type="button">Roll the dice <span aria-hidden="true">🎲</span></button>
+          <button class="reset-button" type="button">Reset game</button>
+        </div>
+        <p class="roll-count">Rolls played: <span id="roll-count">0</span></p>
+      </section>
+    </main>
+
+    <footer>
+      <span class="footer-dice" aria-hidden="true">🎲</span>
+      <span>May the best roll win.</span>
+      <span class="footer-dice" aria-hidden="true">🎲</span>
+    </footer>
+
+    <script src="index.js"></script>
+    <script>
+      const dice = [document.querySelector(".img1"), document.querySelector(".img2")];
+      const result = document.querySelector(".result");
+      const rollButton = document.querySelector(".roll-button");
+      const resetButton = document.querySelector(".reset-button");
+      const rollCount = document.querySelector("#roll-count");
+      let rollsPlayed = 0;
+
+      function randomRoll() {
+        return Math.floor(Math.random() * 6) + 1;
+      }
+
+      function setDie(image, value, player) {
+        image.src = `images/dice${value}.png`;
+        image.alt = `${player} rolled ${value}`;
+      }
+
+      rollButton.addEventListener("click", () => {
+        if (rollButton.disabled) return;
+
+        rollButton.disabled = true;
+        result.textContent = "The dice are rolling…";
+        dice.forEach((die) => die.classList.add("rolling"));
+
+        window.setTimeout(() => {
+          const [playerOne, playerTwo] = [randomRoll(), randomRoll()];
+          setDie(dice[0], playerOne, "Player 1");
+          setDie(dice[1], playerTwo, "Player 2");
+          rollsPlayed += 1;
+          rollCount.textContent = rollsPlayed;
+
+          if (playerOne > playerTwo) {
+            result.textContent = "Player 1 wins this round!";
+          } else if (playerTwo > playerOne) {
+            result.textContent = "Player 2 wins this round!";
+          } else {
+            result.textContent = "It's a draw!";
+          }
+
+          dice.forEach((die) => die.classList.remove("rolling"));
+          rollButton.disabled = false;
+        }, 500);
+      });
+
+      resetButton.addEventListener("click", () => {
+        if (rollButton.disabled) return;
+
+        dice.forEach((die) => {
+          setDie(die, 1, die.classList.contains("img1") ? "Player 1" : "Player 2");
+        });
+        rollsPlayed = 0;
+        rollCount.textContent = rollsPlayed;
+        result.textContent = "Ready when you are!";
+      });
+    </script>
+  </body>
+</html>
