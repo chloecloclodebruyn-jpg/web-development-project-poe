@@ -25,12 +25,12 @@
         <div class="players">
           <article class="player-card">
             <p class="player-label">Player 1</p>
-            <img class="die img1" src="images/dice6.png" alt="Player 1 rolled 6" />
+            <img class="die img1" src="dice6.png" alt="Player 1 rolled 6" />
           </article>
           <div class="versus" aria-hidden="true">VS</div>
           <article class="player-card">
             <p class="player-label">Player 2</p>
-            <img class="die img2" src="images/dice6.png" alt="Player 2 rolled 6" />
+            <img class="die img2" src="dice6.png" alt="Player 2 rolled 6" />
           </article>
         </div>
 
@@ -63,7 +63,7 @@
       }
 
       function setDie(image, value, player) {
-        image.src = `images/dice${value}.png`;
+        image.src = `dice${value}.png`;
         image.alt = `${player} rolled ${value}`;
       }
 
