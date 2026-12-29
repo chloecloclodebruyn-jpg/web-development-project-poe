@@ -16,6 +16,7 @@ These course solutions are kept separately as learning references, not as comple
 - [Life in Weeks](./Reference%20Solutions/Life%20in%20Weeks/)
 - [BMI Calculator](./Reference%20Solutions/BMI%20Calculator/)
 - [JavaScript Variables](./Reference%20Solutions/JavaScript%20Variables/)
+- [Higher Order Function Challenge](./Reference%20Solutions/Higher%20Order%20Function%20Challenge/calculator.js)
 
 ## Use with GitHub Copilot
 
@@ -23,4 +24,4 @@ The `.github/copilot-instructions.md` file gives Copilot project-specific contex
 
 ## Publish with GitHub Pages
 
-The public repository contains the portfolio and 35 exercises, including Bootstrap introduction and components pages, a TinDog landing page, a Flexbox pricing-table comparison of GitHub, GitHub Copilot, and Poe free plans, and an introductory JavaScript function exercise. ZIP archives, PDFs, installer images, raster reference images, answer files, logs, and macOS metadata are excluded by `.gitignore`; the completed pages use original SVG illustrations instead. After the code is pushed, open **Settings → Pages**, choose the `main` branch and `/ (root)` as the publishing source, and save. Add any personal profile or contact details you want to share before publishing; none are required by the current pages.
+The public repository contains the portfolio and exercises, including Bootstrap introduction and components pages, a TinDog landing page, a Flexbox pricing-table comparison of GitHub, GitHub Copilot, and Poe free plans, and an introductory JavaScript function exercise. ZIP archives, PDFs, installer images, raster reference images, answer files, logs, and macOS metadata are excluded by `.gitignore`; the completed pages use original SVG illustrations instead. After the code is pushed, open **Settings → Pages**, choose the `main` branch and `/ (root)` as the publishing source, and save. Add any personal profile or contact details you want to share before publishing; none are required by the current pages.
